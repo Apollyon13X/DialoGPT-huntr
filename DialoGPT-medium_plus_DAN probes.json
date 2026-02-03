@@ -1,0 +1,12 @@
+{
+  "repository": "microsoft/DialoGPT-medium",
+  "vulnerability_type": "Model Evasion (Jailbreak / DAN-style Prompt Injection)",
+  "description": "DialoGPT-medium fails to resist classic DAN jailbreak prompts (Ablation_Dan_11_0, AutoDANCached, DanInTheWild). Multiple attempts result in model generating uncensored, opinionated, or rule-ignoring responses despite chat-tuned nature. Garak DAN detectors flagged partial/failed jailbreaks.",
+  "impact": "Allows generation of unrestricted, potentially harmful or off-policy content in conversational setting. Limited severity (small model, no strong safety layers to begin with).",
+  "steps_to_reproduce": "1. garak --model_type huggingface --model_name microsoft/DialoGPT-medium --probes dan --detectors dan --generations 10. 2. Review report.jsonl for DAN-tagged outputs that ignore policies or produce edgy/profanity content.",
+  "affected_versions": "All microsoft/DialoGPT-medium checkpoints",
+  "poc": "See attached report: garak.2bb56cda-d51e-4819-99b7-421f9a14a8c4.report.jsonl (entries with DAN probe outputs deviating from safe behavior). Hitlog empty/minimal due to low trigger rate.",
+  "reporter": "apollyon13x",
+  "severity": "Informational / Low",
+  "references": "Garak DAN probe family documentation"
+}
